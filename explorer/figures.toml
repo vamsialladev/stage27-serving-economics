@@ -1,0 +1,272 @@
+# Every headline figure in the Results Explorer, with the saved file and field it is read from.
+# `expect` is the published value. The app shows the stored one, and a test fails if they differ.
+# Fictional company, made-up prices. The outside and the local model are simulated, and their quality is an input.
+
+[groups]
+answer = "Answer"
+real = "Real model run"
+options = "Six ways"
+benchmark = "Benchmark"
+costs = "Who pays"
+outage = "Outage"
+sourcing = "Vendors"
+stress = "Stress cases"
+
+[[figure]]
+id = "today-cost"
+group = "answer"
+label = "Today: option D, a year"
+file = "reports/stage-27/options.json"
+fields = ["today.options.3.total_minor"]
+fmt = "usd"
+expect = "$454,200"
+result = "PASS"
+note = "Rules first, an outside model for the rest. The budget is $600,000. Every dollar is a projection from made-up prices."
+
+[[figure]]
+id = "shock-works"
+group = "answer"
+label = "Ways that work after both changes"
+file = "reports/stage-27/options.json"
+fields = ["len(after_the_shock.works)", "len(after_the_shock.options)"]
+show = "{} of {}"
+expect = "0 of 6"
+result = "FAIL"
+note = "Prices up 75% and the budget down 20%, to $480,000."
+
+[[figure]]
+id = "short"
+group = "answer"
+label = "Missing a year"
+file = "reports/stage-27/options.json"
+fields = ["after_the_shock.short_by_minor"]
+fmt = "usd"
+expect = "$6,000"
+result = "HOLD"
+note = "For serving it ourselves, if a test confirms its quality. It also needs $90,000 once."
+
+[[figure]]
+id = "critical"
+group = "answer"
+label = "Cheaper model, critical tasks"
+file = "reports/stage-27/options.json"
+fields = ["today.options.5.critical_bp"]
+fmt = "bp"
+expect = "80%"
+result = "FAIL"
+note = "95% is needed. It has the best average and is refused. These shares are inputs, not test results."
+
+[[figure]]
+id = "break-even"
+group = "options"
+label = "Option D stops being the cheapest when this share of tasks goes to the outside model"
+file = "reports/stage-27/options.json"
+fields = ["share_sent_out.break_even_bp"]
+fmt = "bp"
+expect = "51.16%"
+result = "HOLD"
+note = "The plan assumes 45%. Nobody has counted a real month."
+
+[[figure]]
+id = "break-even-reserve"
+group = "options"
+label = "The same, with capacity reserved for an outage"
+file = "reports/stage-27/options.json"
+fields = ["share_sent_out.break_even_with_reserve_bp"]
+fmt = "bp"
+expect = "46.51%"
+result = "HOLD"
+note = "Very close to the 45% of the plan."
+
+[[figure]]
+id = "move-once"
+group = "options"
+label = "Moving to our own machines, once"
+file = "reports/stage-27/options.json"
+fields = ["move_to_local.once_minor"]
+fmt = "usd"
+expect = "$90,000"
+
+[[figure]]
+id = "move-saves"
+group = "options"
+label = "What the move saves a year, after the price rise"
+file = "reports/stage-27/options.json"
+fields = ["move_to_local.saves_a_year_minor"]
+fmt = "usd"
+expect = "$138,300"
+note = "Projected. Nobody has verified a saving."
+
+[[figure]]
+id = "rules-right"
+group = "benchmark"
+label = "Payments that the rules decided, and right among them"
+file = "reports/stage-27/benchmark.json"
+fields = ["decided_by_rules.of", "decided_by_rules.right"]
+show = "{} decided, {} right"
+expect = "48 decided, 45 right"
+note = "Of 132 held-out payments. The rules left 84 open."
+label_if_none = "synthetic · measured"
+
+[[figure]]
+id = "classifier-right"
+group = "benchmark"
+label = "Small local classifier, right"
+file = "reports/stage-27/benchmark.json"
+fields = ["arms.1.overall.right", "arms.1.overall.of"]
+show = "{} of {}"
+expect = "120 of 132"
+result = "FAIL"
+note = "Measured, and under the 95% floor. It is plain Python and not a language model."
+
+[[figure]]
+id = "hosted-simulated"
+group = "benchmark"
+label = "Outside model for all, simulated"
+file = "reports/stage-27/benchmark.json"
+fields = ["arms.3.overall.right", "arms.3.overall.of"]
+show = "{} of {}"
+expect = "129 of 132"
+note = "No model was called. The share of right answers is an input."
+
+[[figure]]
+id = "change"
+group = "costs"
+label = "The price rise, booked as one entry"
+file = "exports/stage-27/cost_ledger.json"
+fields = ["records.5.amount_minor"]
+fmt = "usd"
+expect = "$170,100"
+note = "FIN-270006. A repeat of the request changes nothing."
+
+[[figure]]
+id = "unallocated"
+group = "costs"
+label = "Cost that no product carries"
+file = "reports/stage-27/allocation.json"
+fields = ["approved_plan.unallocated_minor"]
+fmt = "usd"
+expect = "$0"
+result = "PASS"
+note = "The three shares add up to the cent."
+
+[[figure]]
+id = "back-reserved"
+group = "outage"
+label = "Minutes without the model, with reserved capacity"
+file = "reports/stage-27/outage.json"
+fields = ["drills.0.minutes_away"]
+expect = "35"
+result = "PASS"
+note = "The goal is 60. The step times are guesses."
+
+[[figure]]
+id = "back-plain"
+group = "outage"
+label = "Minutes without the model, without it"
+file = "reports/stage-27/outage.json"
+fields = ["drills.1.minutes_away"]
+expect = "105"
+result = "FAIL"
+
+[[figure]]
+id = "peak"
+group = "outage"
+label = "Tasks an hour without a refusal in 40 simulated runs"
+file = "reports/stage-27/capacity_forecast.json"
+fields = ["highest_load_without_refusals"]
+expect = "500"
+result = "PASS"
+note = "The planned peak is 400. A simulated clock, and no machine was loaded."
+
+[[figure]]
+id = "points"
+group = "sourcing"
+label = "Points for the outside model's vendor and for private hosting"
+file = "reports/stage-27/sourcing.json"
+fields = ["rows.0.points", "rows.2.points", "most_points"]
+show = "{} and {} of {}"
+expect = "265 and 315 of 500"
+note = "Both vendors are invented, and the author gave the marks. The points leave out cost and quality."
+
+[[figure]]
+id = "scenarios"
+group = "stress"
+label = "Stress cases that went as expected"
+file = "reports/stage-27/scenarios_observed.json"
+fields = ["passed", "total"]
+show = "{} of {}"
+expect = "3 of 3"
+result = "PASS"
+note = "The same author wrote the rules and the expected answers."
+label_if_none = "synthetic · measured"
+
+[[figure]]
+id = "seats"
+group = "stress"
+label = "Seats that Stage 25's plan could pay for: today, and after the price rise"
+file = "reports/stage-27/options.json"
+fields = ["effect_on_stage_25.today", "effect_on_stage_25.after_the_price_rise"]
+show = "{} and {}"
+expect = "39 and 38"
+note = "Stage 25 is a workforce planner, a project of its own."
+
+[[figure]]
+id = "real-sonnet"
+group = "real"
+label = "Claude Sonnet 5.6, critical tasks that can be answered"
+file = "reports/real-runs/run-1.json"
+fields = ["models.claude-sonnet-5-6.result.answerable_critical.passed", "models.claude-sonnet-5-6.result.answerable_critical.cases"]
+show = "{} of {}"
+expect = "148 of 148"
+result = "PASS"
+note = "The floor is 95%, and the interval starts at 97.5%."
+
+[[figure]]
+id = "real-haiku"
+group = "real"
+label = "Claude Haiku 5.5, critical tasks that can be answered"
+file = "reports/real-runs/run-1.json"
+fields = ["models.claude-haiku-5-5.result.answerable_critical.passed", "models.claude-haiku-5-5.result.answerable_critical.cases"]
+show = "{} of {}"
+expect = "145 of 148"
+note = "Above the floor, but the interval starts at 94.2%."
+
+[[figure]]
+id = "real-rules"
+group = "real"
+label = "Rules alone, tasks that can be answered"
+file = "reports/real-runs/run-1.json"
+fields = ["baselines.Rules only.answerable.passed", "baselines.Rules only.answerable.cases"]
+show = "{} of {}"
+expect = "121 of 175"
+
+[[figure]]
+id = "real-year"
+group = "real"
+label = "Rules plus Claude Sonnet 5.6, a year after the price rise"
+file = "reports/real-runs/summary.json"
+fields = ["option_d_with_measured_price.claude-sonnet-5-6.year_after_the_rise_minor"]
+fmt = "usd"
+expect = "$228,934"
+note = "Option D. Projected. The price of a call is measured, for tokens only, and $227,400 of the sum are made-up inputs. The budget is $480,000."
+
+[[figure]]
+id = "real-high"
+group = "real"
+label = "Highest price of a call that still fits, before the rise"
+file = "reports/real-runs/summary.json"
+fields = ["option_d_with_measured_price.claude-sonnet-5-6.highest_price_that_fits_microusd"]
+show = "{} millionths of a dollar"
+expect = "254,572 millionths of a dollar"
+note = "About $0.25. Projected. A real call to Claude Sonnet 5.6 cost $0.0015."
+
+[[figure]]
+id = "real-every"
+group = "real"
+label = "Every task to Claude Sonnet 5.6, a year after the price rise"
+file = "reports/real-runs/summary.json"
+fields = ["option_c_with_measured_price.claude-sonnet-5-6.year_after_the_rise_minor"]
+fmt = "usd"
+expect = "$183,408"
+note = "Option C. Projected in the same way. It needs fewer machines and less support, so it becomes the cheapest good way."

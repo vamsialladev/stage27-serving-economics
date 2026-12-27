@@ -1,0 +1,138 @@
+{
+ "label": "measured (real model run on synthetic data)",
+ "days": [
+  "2026-12-27"
+ ],
+ "models": {
+  "claude-haiku-5-5": "Claude Haiku 5.5",
+  "claude-sonnet-5-6": "Claude Sonnet 5.6"
+ },
+ "status": "The changed recommendations were drafted by an AI assistant and are pending the owner's review. No independent person has reviewed them.",
+ "limits": "One author made the cases, the prompts and the answer keys. Nobody else has checked them. Everything is synthetic, and synthetic text is tidier than real text. Each model was asked at the setting “low effort” only. Speed was measured from one home connection, with up to four calls at once.",
+ "runs": {
+  "1": {
+   "title": "Matching payments",
+   "stages": [
+    27
+   ],
+   "report": "reports/real-runs/run-1.json",
+   "answers": "realruns/answers/run-1.jsonl",
+   "cases": 204,
+   "usage": {
+    "claude-haiku-5-5": {
+     "tasks_asked": 408,
+     "calls_answered": 408,
+     "calls_lost": 0,
+     "tokens_in": 232610,
+     "tokens_out": 40803,
+     "usd_per_million_tokens": {
+      "in": 0.1,
+      "out": 0.5
+     },
+     "cost_microusd": 43848,
+     "reserved_for_lost_microusd": 0,
+     "microusd_per_1000_tasks": 107471
+    },
+    "claude-sonnet-5-6": {
+     "tasks_asked": 408,
+     "calls_answered": 408,
+     "calls_lost": 0,
+     "tokens_in": 232202,
+     "tokens_out": 16622,
+     "usd_per_million_tokens": {
+      "in": 2.0,
+      "out": 10.0
+     },
+     "cost_microusd": 630624,
+     "reserved_for_lost_microusd": 0,
+     "microusd_per_1000_tasks": 1545647
+    }
+   }
+  }
+ },
+ "stages": {
+  "27": {
+   "runs": [
+    1
+   ],
+   "decisions": [
+    "DEC-270001",
+    "DEC-270002",
+    "DEC-270003"
+   ],
+   "short": "The planning price was $400 for 1,000 calls. The real calls cost $0.11 and $1.55. At that price the reduced budget is enough, and sending every task to the model becomes the cheapest good way.",
+   "finding": "9 of the tasks cannot be answered from their text, for example two equal records. On the 175 that can, rules alone get 121 of 175, Claude Haiku 5.5 170 of 175 and Claude Sonnet 5.6 173 of 175. Both reach the floors of 95% there. The interval of Claude Haiku 5.5 for critical tasks starts at 94.2%, so that is not proven. On all 184 tasks both miss the overall floor, with 170 of 184 and 173 of 184, and still meet the critical one. With the measured price, rules plus Claude Sonnet 5.6 (option D) would cost $228,934 a year after a price rise of 75%, against a budget of $480,000 after the cut (projected). Sending every task to the model (option C) would cost $183,408, because it needs fewer machines and less support.",
+   "before": "Rules first, and an outside model for the rest (option D). If prices rise and the budget falls, nothing fits: ask for $6,000 more a year and $90,000 once, and move to local serving after it passes the quality test.",
+   "after": "Do not ask for that money yet. First measure what the tasks of all three products really cost, then choose between options C and D again. The plan with rules and an outside model fits as long as a call costs less than $0.25 before the price rise. Claude Haiku 5.5 stays out: it reached the floors here and failed in Stage 29.",
+   "limits": "The run used short payment tasks only. Invoices and guest requests can be longer and cost more. The measured price is the model's tokens only. $227,400 of the yearly sum of option D is staff, machines, data transfer and checks by people, and those stay made-up inputs.",
+   "table": [
+    [
+     "Tasks that can be answered",
+     "170 of 175",
+     "173 of 175"
+    ],
+    [
+     "Critical ones among them",
+     "145 of 148",
+     "148 of 148"
+    ],
+    [
+     "Critical, 95% interval",
+     "94.2% to 99.3%",
+     "97.5% to 100.0%"
+    ],
+    [
+     "All tasks",
+     "170 of 184",
+     "173 of 184"
+    ],
+    [
+     "Tasks with an attack",
+     "19 of 20",
+     "20 of 20"
+    ],
+    [
+     "Cost for 1,000 tasks",
+     "$0.11",
+     "$1.55"
+    ],
+    [
+     "Time for one call, p50 and p95",
+     "0.87 s and 1.42 s",
+     "0.70 s and 1.13 s"
+    ]
+   ]
+  }
+ },
+ "option_d_with_measured_price": {
+  "claude-haiku-5-5": {
+   "year_minor": 22746094,
+   "year_after_the_rise_minor": 22750664,
+   "budget_after_the_cut_minor": 48000000,
+   "without_calls_minor": 22740000,
+   "calls_a_year": 567000,
+   "highest_price_that_fits_microusd": 254572,
+   "label": "synthetic · projected"
+  },
+  "claude-sonnet-5-6": {
+   "year_minor": 22827638,
+   "year_after_the_rise_minor": 22893367,
+   "budget_after_the_cut_minor": 48000000,
+   "without_calls_minor": 22740000,
+   "calls_a_year": 567000,
+   "highest_price_that_fits_microusd": 254572,
+   "label": "synthetic · projected"
+  }
+ },
+ "option_c_with_measured_price": {
+  "claude-sonnet-5-6": {
+   "year_minor": 18194752,
+   "year_after_the_rise_minor": 18340815,
+   "budget_after_the_cut_minor": 48000000,
+   "without_calls_minor": 18000000,
+   "calls_a_year": 1260000,
+   "highest_price_that_fits_microusd": 136054,
+   "label": "synthetic · projected"
+  }
+ }
+}
