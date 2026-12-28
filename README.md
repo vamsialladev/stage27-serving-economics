@@ -8,7 +8,7 @@ This is an independent case study. Meridian Global Group is fictional. Its produ
 
 **The app calls no AI model.** In it, the outside model and the local language model are **simulated**, and how often each of the six ways is right is an **input**. The rules are ordinary code, and [this is why](docs/stages/27/ARCHITECTURE.md#why-there-is-no-ai-model). On 2026-12-27 two real models did the payment tasks outside the app, and [their price changed the advice](docs/stages/27/REAL_MODEL_RUN.md).
 
-**Demo video:** not published yet. To click through the steps yourself, use the [offline walkthrough](docs/stages/27/WALKTHROUGH.md).
+**Demo video:** [watch it on the case study page](https://vamsialla.com/projects/ai-serving-economics.html#demo) (AI-narrated, 2:52, with captions and a transcript). To click through the steps yourself, use the [offline walkthrough](docs/stages/27/WALKTHROUGH.md).
 
 **Live app:** not hosted. The app is a local demo, see [Run locally](#run-locally). The read-only [Results Explorer is live](https://stage27-serving-economics-explorer.streamlit.app/) (free hosting: may take about 30 seconds to wake). It shows the saved results, and every headline figure has a Source button. Its code is in [`explorer/`](explorer/).
 The cost office app itself is a local demo. Two commands start it, with nothing to install. See [Run locally](#run-locally).
