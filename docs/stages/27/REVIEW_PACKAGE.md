@@ -2,8 +2,7 @@
 
 What to inspect, and what is not proven. The group is fictional, all data is synthetic and all roles are simulated.
 
-**Independent review: pending.** A second AI agent read the code and the documents without the plan's author. Its 25 findings are fixed or written down here. That is not an independent review. The owner approved the plan on 2026-12-25. The [four recommendations](CFO_MEMO.md) and the choices D-106 to D-114 were drafted by an AI coding
-assistant and are pending the owner's review.
+**Independent review: pending.** A second AI agent read the code and the documents without the plan's author. Its 25 findings are fixed or written down here. That is not an independent review. The owner approved the plan on 2026-12-25. The [four recommendations](CFO_MEMO.md) and the choices D-106 to D-114 were drafted by an AI coding assistant and approved by Vamsi on 2026-12-27.
 
 | Area | What to read | What backs it up | Not proven |
 |---|---|---|---|

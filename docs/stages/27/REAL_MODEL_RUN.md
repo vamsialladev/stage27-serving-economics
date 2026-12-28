@@ -24,7 +24,7 @@
 | Before | Rules first, and an outside model for the rest (option D). If prices rise and the budget falls, nothing fits: ask for $6,000 more a year and $90,000 once, and move to local serving after it passes the quality test. |
 | Now | Do not ask for that money yet. First measure what the tasks of all three products really cost, then choose between options C and D again. The plan with rules and an outside model fits as long as a call costs less than $0.25 before the price rise. Claude Haiku 5.5 stays out: it reached the floors here and failed in Stage 29. |
 
-It concerns DEC-270001 and DEC-270002 and DEC-270003. The changed recommendations were drafted by an AI assistant and are pending the owner's review. No independent person has reviewed them.
+It concerns DEC-270001 and DEC-270002 and DEC-270003. The changed recommendations were drafted by an AI assistant and approved by Vamsi on 2026-12-27. No independent person has reviewed them.
 
 The app of this stage still calls no model. Its saved figures and decisions are the ones from before the run, and its first page points to this one.
 

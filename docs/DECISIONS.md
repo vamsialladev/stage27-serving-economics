@@ -54,41 +54,41 @@ refuses them any division's case, like any other tenant.
 ## Stage 27, serving costs
 
 The owner approved the plan on 2026-12-25 and asked for it to stay simulated. An AI coding assistant (Claude Code) made the choices below while building. They and the four recommendations,
-[DEC-270001 to DEC-270004](stages/27/CFO_MEMO.md), are **drafted by AI, pending Vamsi's review**.
+[DEC-270001 to DEC-270004](stages/27/CFO_MEMO.md), are **drafted by AI and approved by Vamsi on 2026-12-27**.
 
-**D-106. No code here can call an outside model.** *(Drafted by AI, pending Vamsi's review.)* The plan had a runner that was switched off. It is left out, so there is nothing to switch on by mistake. The two arms with an outside
+**D-106. No code here can call an outside model.** *(Approved by Vamsi on 2026-12-27.)* The plan had a runner that was switched off. It is left out, so there is nothing to switch on by mistake. The two arms with an outside
 model are simulated and say so.
 
-**D-107. A stress test and a real price change are two different things.** *(Drafted by AI, pending Vamsi's review.)* A stress test works on a copy of the assumptions and changes no price list. A recorded change makes a new price
+**D-107. A stress test and a real price change are two different things.** *(Approved by Vamsi on 2026-12-27.)* A stress test works on a copy of the assumptions and changes no price list. A recorded change makes a new price
 list, books one entry and ends older results.
 
-**D-108. The money asked for must be exactly the missing sum.** *(Drafted by AI, pending Vamsi's review.)* A recommendation over the budget is refused unless it names that sum, so the CFO never approves an overrun without seeing it.
+**D-108. The money asked for must be exactly the missing sum.** *(Approved by Vamsi on 2026-12-27.)* A recommendation over the budget is refused unless it names that sum, so the CFO never approves an overrun without seeing it.
 The one-time cost of $90,000 is shown beside it, and it is not part of the yearly budget.
 
-**D-109. Local serving is recommended only on a condition.** *(Drafted by AI, pending Vamsi's review.)* Its 95.5% is an input. The small classifier we could measure got 120 of 132. So the memo asks for a verdict from Stage 29 on
+**D-109. Local serving is recommended only on a condition.** *(Approved by Vamsi on 2026-12-27.)* Its 95.5% is an input. The small classifier we could measure got 120 of 132. So the memo asks for a verdict from Stage 29 on
 at least 73 critical cases before anybody moves. The app enforces it: option E can be recommended, and it cannot be approved for today's plan while no version of it is tested.
 
-**D-110. The head of platform recommends and the CFO decides.** *(Drafted by AI, pending Vamsi's review.)* Nobody can do both, and a division sees only its own share. To record a new vendor price takes one person, because the vendor decides it. The page then says
+**D-110. The head of platform recommends and the CFO decides.** *(Approved by Vamsi on 2026-12-27.)* Nobody can do both, and a division sees only its own share. To record a new vendor price takes one person, because the vendor decides it. The page then says
 if the plan is over the budget.
 
-**D-111. Shares follow the number of tasks.** *(Drafted by AI, pending Vamsi's review.)* It is the only count that all three products have. It is unfair to a product with short requests, and the page for disputes says who answers.
+**D-111. Shares follow the number of tasks.** *(Approved by Vamsi on 2026-12-27.)* It is the only count that all three products have. It is unfair to a product with short requests, and the page for disputes says who answers.
 
-**D-112. The calls to the model are a part of Stage 25's $1,800,000.** *(Drafted by AI, pending Vamsi's review.)* They are not added to it. In the stress test only that part rises, which takes 1 of 39 seats and not 7.
+**D-112. The calls to the model are a part of Stage 25's $1,800,000.** *(Approved by Vamsi on 2026-12-27.)* They are not added to it. In the stress test only that part rises, which takes 1 of 39 seats and not 7.
 
-**D-113. Stage 25 now runs last.** *(Drafted by AI, pending Vamsi's review.)* It reads Stage 27, so Stage 27 has to come first. Every figure of Stage 25 stays the same. Its manifest names another source.
+**D-113. Stage 25 now runs last.** *(Approved by Vamsi on 2026-12-27.)* It reads Stage 27, so Stage 27 has to come first. Every figure of Stage 25 stays the same. Its manifest names another source.
 
-**D-115. The reserve for an outage stays outside option D's price.** *(Drafted by AI, pending Vamsi's review.)* It is a decision of its own, DEC-270004. Both decisions say what it does: option D's lead over option E falls from
+**D-115. The reserve for an outage stays outside option D's price.** *(Approved by Vamsi on 2026-12-27.)* It is a decision of its own, DEC-270004. Both decisions say what it does: option D's lead over option E falls from
 $31,800 to $7,800 a year, and the answer turns at 46.5% of tasks and not at 51.2%.
 
-**D-114. The region is a gate, not a score.** *(Drafted by AI, pending Vamsi's review.)* An offer outside the United States is out, whatever it costs. The gate is made up, like the vendors.
+**D-114. The region is a gate, not a score.** *(Approved by Vamsi on 2026-12-27.)* An offer outside the United States is out, whatever it costs. The gate is made up, like the vendors.
 
 ## The real model run
 
-**D-150. Real models are asked beside the apps, never inside them.** *(Drafted by AI, pending Vamsi's review.)* The runner has its own folder, needs a key and has caps. The apps call no model, and their saved results give the same files every time. So the exports stay as they were, and a note on six first pages points to the later result.
+**D-150. Real models are asked beside the apps, never inside them.** *(Approved by Vamsi on 2026-12-27.)* The runner has its own folder, needs a key and has caps. The apps call no model, and their saved results give the same files every time. So the exports stay as they were, and a note on six first pages points to the later result.
 
-**D-153. No request for $6,000 a year and $90,000 once yet (Stage 27, DEC-270002).** *(Drafted by AI, pending Vamsi's review.)* Measured calls cost far less than the planned $0.40, counting tokens only. First measure the tasks of all three products. At the measured price, sending every task to the model (option C) is cheaper than rules plus a model (option D), so DEC-270001 is worked out again too. Claude Haiku 5.5 reached the floors on these tasks and stays out, because it failed in Stage 29.
+**D-153. No request for $6,000 a year and $90,000 once yet (Stage 27, DEC-270002).** *(Approved by Vamsi on 2026-12-27.)* Measured calls cost far less than the planned $0.40, counting tokens only. First measure the tasks of all three products. At the measured price, sending every task to the model (option C) is cheaper than rules plus a model (option D), so DEC-270001 is worked out again too. Claude Haiku 5.5 reached the floors on these tasks and stays out, because it failed in Stage 29.
 
-**D-154. Claude Sonnet 5.6 instead of the default where a wrong answer costs money (Stages 22, 23, 24, 27 and 29).** *(Drafted by AI, pending Vamsi's review.)* Claude Haiku 5.5 is the default because it is about 20 times cheaper. It missed both 95% floors in run 3, 121 of 150 critical cases against 150 of 150, and drafted 5 wrong refunds and 8 wrong declines in run 5. On payment tasks in run 1 its interval for critical ones starts under 95%. No model is released by this. Each one still goes through the gate of Stage 22.
+**D-154. Claude Sonnet 5.6 instead of the default where a wrong answer costs money (Stages 22, 23, 24, 27 and 29).** *(Approved by Vamsi on 2026-12-27.)* Claude Haiku 5.5 is the default because it is about 20 times cheaper. It missed both 95% floors in run 3, 121 of 150 critical cases against 150 of 150, and drafted 5 wrong refunds and 8 wrong declines in run 5. On payment tasks in run 1 its interval for critical ones starts under 95%. No model is released by this. Each one still goes through the gate of Stage 22.
 
 ## About this public copy
 

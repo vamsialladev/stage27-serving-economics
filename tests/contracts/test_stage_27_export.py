@@ -62,7 +62,7 @@ def test_stage30_sees_what_does_not_fit_and_what_it_would_take(demo27_run):
     ds = load(demo27_run, "decisions")["records"]
     have = {e["evidence_id"] for e in load(demo27_run, "evidence")["records"]}
     assert len(ds) == 4 and all(set(d["evidence_ids"]) <= have and d["dissent"] and d["disclosure"] for d in ds)
-    assert all("pending the owner's review" in d["approval_status"] for d in ds)
+    assert all("Approved by Vamsi on 2026-12-27" in d["approval_status"] for d in ds)
 
 
 def test_the_unit_cost_of_every_option_is_there_or_explained(demo27_run):

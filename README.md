@@ -2,7 +2,7 @@
 
 > Published copy of a private working repository: Stage 27, with the earlier modules it uses. The history of the working repository is not included.
 
-A company runs an AI service for three products. Its vendor raises prices by 75% and its budget falls by 20%. Which of six ways to run it still works? At the planned price: **none. It would take $6,000 more a year and $90,000 once.** Then real calls were measured. They cost $0.11 and $1.55 for 1,000, not $400, and **at that price the reduced budget is enough.** So the advice is now to measure all tasks first, choose the way again, and not ask for the money yet. The cheaper model fits the budget and gets 2 of 10 critical cases wrong, so it is refused. The recommendations were drafted by an AI assistant from a plan that the owner approved on 2026-12-25, and they are pending the owner's review.
+A company runs an AI service for three products. Its vendor raises prices by 75% and its budget falls by 20%. Which of six ways to run it still works? At the planned price: **none. It would take $6,000 more a year and $90,000 once.** Then real calls were measured. They cost $0.11 and $1.55 for 1,000, not $400, and **at that price the reduced budget is enough.** So the advice is now to measure all tasks first, choose the way again, and not ask for the money yet. The cheaper model fits the budget and gets 2 of 10 critical cases wrong, so it is refused. The recommendations were drafted by an AI assistant from a plan that the owner approved on 2026-12-25, and were approved by Vamsi on 2026-12-27.
 
 This is an independent case study. Meridian Global Group is fictional. Its products, people, prices and vendors are made up. All roles are simulated. Nothing here is employment history.
 
@@ -33,7 +33,7 @@ The cost office app itself is a local demo. Two commands start it, with nothing 
 | CI | eight jobs, once for each pull request and once for `main`: lint, tests and audit on Python 3.11 and 3.12, browser, Results Explorer, container, rebuild of the saved results, links, secret scan |
 | Status | prototype, built and tested on one computer. No independent person has reviewed it. All rights reserved: you may read and fork it on GitHub. See [`LICENSE`](LICENSE) |
 
-Built AI-assisted: an AI coding assistant (Claude Code) wrote much of the code, tests and documents from my brief. The [decisions](docs/DECISIONS.md) say which ones I have reviewed.
+Built AI-assisted: an AI coding assistant (Claude Code) wrote much of the code, tests and documents from my brief. The [decisions](docs/DECISIONS.md) say when I approved them.
 
 ## Problem
 
@@ -127,7 +127,7 @@ The same question went to two real models: 204 sealed cases for each. All of it 
 
 9 of the tasks cannot be answered from their text, for example two equal records. On the 175 that can, rules alone get 121 of 175, Claude Haiku 5.5 170 of 175 and Claude Sonnet 5.6 173 of 175. Both reach the floors of 95% there. The interval of Claude Haiku 5.5 for critical tasks starts at 94.2%, so that is not proven. On all 184 tasks both miss the overall floor, with 170 of 184 and 173 of 184, and still meet the critical one. With the measured price, rules plus Claude Sonnet 5.6 (option D) would cost $228,934 a year after a price rise of 75%, against a budget of $480,000 after the cut (projected). Sending every task to the model (option C) would cost $183,408, because it needs fewer machines and less support.
 
-**What changes.** Do not ask for that money yet. First measure what the tasks of all three products really cost, then choose between options C and D again. The plan with rules and an outside model fits as long as a call costs less than $0.25 before the price rise. Claude Haiku 5.5 stays out: it reached the floors here and failed in Stage 29. This change was drafted by an AI assistant and is pending the owner's review. The figures above are from before that run.
+**What changes.** Do not ask for that money yet. First measure what the tasks of all three products really cost, then choose between options C and D again. The plan with rules and an outside model fits as long as a call costs less than $0.25 before the price rise. Claude Haiku 5.5 stays out: it reached the floors here and failed in Stage 29. This change was drafted by an AI assistant and approved by Vamsi on 2026-12-27. The figures above are from before that run.
 
 **Not measured yet:** a local language model, and an outside one on invoices and guest requests. Those can be longer and cost more.
 
